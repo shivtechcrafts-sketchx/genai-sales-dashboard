@@ -1,0 +1,304 @@
+[
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "google.generativeai",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "google.generativeai",
+        "description": "google.generativeai",
+        "detail": "google.generativeai",
+        "documentation": {}
+    },
+    {
+        "label": "exceptions",
+        "importPath": "google.api_core",
+        "description": "google.api_core",
+        "isExtraImport": true,
+        "detail": "google.api_core",
+        "documentation": {}
+    },
+    {
+        "label": "plotly.express",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "plotly.express",
+        "description": "plotly.express",
+        "detail": "plotly.express",
+        "documentation": {}
+    },
+    {
+        "label": "pandas",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pandas",
+        "description": "pandas",
+        "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "streamlit",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "streamlit",
+        "description": "streamlit",
+        "detail": "streamlit",
+        "documentation": {}
+    },
+    {
+        "label": "sys",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sys",
+        "description": "sys",
+        "detail": "sys",
+        "documentation": {}
+    },
+    {
+        "label": "generate_insights",
+        "importPath": "genai.insights_engine",
+        "description": "genai.insights_engine",
+        "isExtraImport": true,
+        "detail": "genai.insights_engine",
+        "documentation": {}
+    },
+    {
+        "label": "ask_question",
+        "importPath": "genai.chatbot",
+        "description": "genai.chatbot",
+        "isExtraImport": true,
+        "detail": "genai.chatbot",
+        "documentation": {}
+    },
+    {
+        "label": "ask_question",
+        "kind": 2,
+        "importPath": "genai.chatbot",
+        "description": "genai.chatbot",
+        "peekOfCode": "def ask_question(df, question):\n    sample = df.head(15).to_string()\n    prompt = f\"\"\"\n    You are a data analyst chatbot.\n    Data sample:\n    {sample}\n    Question:\n    {question}\n    Answer in simple business terms.\n    \"\"\"",
+        "detail": "genai.chatbot",
+        "documentation": {}
+    },
+    {
+        "label": "generate_gemini",
+        "kind": 2,
+        "importPath": "genai.gemini_api",
+        "description": "genai.gemini_api",
+        "peekOfCode": "def generate_gemini(prompt, model_key=None):\n    \"\"\"Generate text using Gemini with automatic fallback to available models.\"\"\"\n    candidate_models = [model_key] if model_key else [model_name] + [m for m in FALLBACK_MODELS if m != model_name]\n    last_exc = None\n    for candidate in candidate_models:\n        if not candidate:\n            continue\n        try:\n            model = genai.GenerativeModel(candidate)\n            response = model.generate_content(prompt)",
+        "detail": "genai.gemini_api",
+        "documentation": {}
+    },
+    {
+        "label": "api_key",
+        "kind": 5,
+        "importPath": "genai.gemini_api",
+        "description": "genai.gemini_api",
+        "peekOfCode": "api_key = os.getenv(\"GEMINI_API_KEY\")\nmodel_name = os.getenv(\"GEMINI_MODEL\", \"models/gemini-2.5-flash\")\nif not api_key:\n    raise ValueError(\"❌ API key not found. Check .env file\")\ngenai.configure(api_key=api_key)\nFALLBACK_MODELS = [\n    \"models/gemini-2.5-flash\",\n    \"models/gemini-2.5-pro\",\n    \"models/gemini-2.0-flash\",\n    \"models/gemini-2.0-flash-001\",",
+        "detail": "genai.gemini_api",
+        "documentation": {}
+    },
+    {
+        "label": "model_name",
+        "kind": 5,
+        "importPath": "genai.gemini_api",
+        "description": "genai.gemini_api",
+        "peekOfCode": "model_name = os.getenv(\"GEMINI_MODEL\", \"models/gemini-2.5-flash\")\nif not api_key:\n    raise ValueError(\"❌ API key not found. Check .env file\")\ngenai.configure(api_key=api_key)\nFALLBACK_MODELS = [\n    \"models/gemini-2.5-flash\",\n    \"models/gemini-2.5-pro\",\n    \"models/gemini-2.0-flash\",\n    \"models/gemini-2.0-flash-001\",\n    \"models/gemma-3-1b-it\",",
+        "detail": "genai.gemini_api",
+        "documentation": {}
+    },
+    {
+        "label": "FALLBACK_MODELS",
+        "kind": 5,
+        "importPath": "genai.gemini_api",
+        "description": "genai.gemini_api",
+        "peekOfCode": "FALLBACK_MODELS = [\n    \"models/gemini-2.5-flash\",\n    \"models/gemini-2.5-pro\",\n    \"models/gemini-2.0-flash\",\n    \"models/gemini-2.0-flash-001\",\n    \"models/gemma-3-1b-it\",\n]\ndef generate_gemini(prompt, model_key=None):\n    \"\"\"Generate text using Gemini with automatic fallback to available models.\"\"\"\n    candidate_models = [model_key] if model_key else [model_name] + [m for m in FALLBACK_MODELS if m != model_name]",
+        "detail": "genai.gemini_api",
+        "documentation": {}
+    },
+    {
+        "label": "generate_insights",
+        "kind": 2,
+        "importPath": "genai.insights_engine",
+        "description": "genai.insights_engine",
+        "peekOfCode": "def generate_insights(df):\n    summary = df.describe(include='all').to_string()\n    prompt = f\"\"\"\n    You are a senior data analyst.\n    Analyze this dataset summary:\n    {summary}\n    Give:\n    - Key business insights\n    - Top performing products\n    - Weak regions",
+        "detail": "genai.insights_engine",
+        "documentation": {}
+    },
+    {
+        "label": "generate_text",
+        "kind": 2,
+        "importPath": "genai.llm_provider",
+        "description": "genai.llm_provider",
+        "peekOfCode": "def generate_text(prompt):\n    return generate_gemini(prompt)",
+        "detail": "genai.llm_provider",
+        "documentation": {}
+    },
+    {
+        "label": "revenue_trend",
+        "kind": 2,
+        "importPath": "src.advanced_analytics",
+        "description": "src.advanced_analytics",
+        "peekOfCode": "def revenue_trend(df):\n    d = df.groupby('date')['revenue'].sum().reset_index()\n    return px.line(d, x='date', y='revenue', title=\"Revenue Trend\")\ndef top_products_plot(df):\n    d = df.groupby('product')['revenue'].sum().reset_index()\n    return px.bar(d, x='product', y='revenue', color='product')\ndef region_distribution(df):\n    d = df.groupby('region')['revenue'].sum().reset_index()\n    return px.pie(d, names='region', values='revenue')\ndef scatter_plot(df):",
+        "detail": "src.advanced_analytics",
+        "documentation": {}
+    },
+    {
+        "label": "top_products_plot",
+        "kind": 2,
+        "importPath": "src.advanced_analytics",
+        "description": "src.advanced_analytics",
+        "peekOfCode": "def top_products_plot(df):\n    d = df.groupby('product')['revenue'].sum().reset_index()\n    return px.bar(d, x='product', y='revenue', color='product')\ndef region_distribution(df):\n    d = df.groupby('region')['revenue'].sum().reset_index()\n    return px.pie(d, names='region', values='revenue')\ndef scatter_plot(df):\n    return px.scatter(df, x='units_sold', y='revenue', color='product')",
+        "detail": "src.advanced_analytics",
+        "documentation": {}
+    },
+    {
+        "label": "region_distribution",
+        "kind": 2,
+        "importPath": "src.advanced_analytics",
+        "description": "src.advanced_analytics",
+        "peekOfCode": "def region_distribution(df):\n    d = df.groupby('region')['revenue'].sum().reset_index()\n    return px.pie(d, names='region', values='revenue')\ndef scatter_plot(df):\n    return px.scatter(df, x='units_sold', y='revenue', color='product')",
+        "detail": "src.advanced_analytics",
+        "documentation": {}
+    },
+    {
+        "label": "scatter_plot",
+        "kind": 2,
+        "importPath": "src.advanced_analytics",
+        "description": "src.advanced_analytics",
+        "peekOfCode": "def scatter_plot(df):\n    return px.scatter(df, x='units_sold', y='revenue', color='product')",
+        "detail": "src.advanced_analytics",
+        "documentation": {}
+    },
+    {
+        "label": "load_data",
+        "kind": 2,
+        "importPath": "src.data_loader",
+        "description": "src.data_loader",
+        "peekOfCode": "def load_data(path):\n    df = pd.read_csv(path)\n    return df",
+        "detail": "src.data_loader",
+        "documentation": {}
+    },
+    {
+        "label": "revenue_trend",
+        "kind": 2,
+        "importPath": "src.eda",
+        "description": "src.eda",
+        "peekOfCode": "def revenue_trend(df):\n    d = df.groupby('date')['revenue'].sum().reset_index()\n    fig = px.line(d, x='date', y='revenue', title=\"Revenue Trend\")\n    fig.show()\ndef product_performance(df):\n    d = df.groupby('product')['revenue'].sum().reset_index()\n    fig = px.bar(d, x='product', y='revenue', color='product',\n                 title=\"Product Performance\")\n    fig.show()\ndef region_analysis(df):",
+        "detail": "src.eda",
+        "documentation": {}
+    },
+    {
+        "label": "product_performance",
+        "kind": 2,
+        "importPath": "src.eda",
+        "description": "src.eda",
+        "peekOfCode": "def product_performance(df):\n    d = df.groupby('product')['revenue'].sum().reset_index()\n    fig = px.bar(d, x='product', y='revenue', color='product',\n                 title=\"Product Performance\")\n    fig.show()\ndef region_analysis(df):\n    d = df.groupby('region')['revenue'].sum().reset_index()\n    fig = px.pie(d, names='region', values='revenue',\n                 title=\"Revenue by Region\")\n    fig.show()",
+        "detail": "src.eda",
+        "documentation": {}
+    },
+    {
+        "label": "region_analysis",
+        "kind": 2,
+        "importPath": "src.eda",
+        "description": "src.eda",
+        "peekOfCode": "def region_analysis(df):\n    d = df.groupby('region')['revenue'].sum().reset_index()\n    fig = px.pie(d, names='region', values='revenue',\n                 title=\"Revenue by Region\")\n    fig.show()\ndef correlation(df):\n    fig = px.scatter(df, x='units_sold', y='revenue',\n                     color='product',\n                     title=\"Units Sold vs Revenue\")\n    fig.show()",
+        "detail": "src.eda",
+        "documentation": {}
+    },
+    {
+        "label": "correlation",
+        "kind": 2,
+        "importPath": "src.eda",
+        "description": "src.eda",
+        "peekOfCode": "def correlation(df):\n    fig = px.scatter(df, x='units_sold', y='revenue',\n                     color='product',\n                     title=\"Units Sold vs Revenue\")\n    fig.show()",
+        "detail": "src.eda",
+        "documentation": {}
+    },
+    {
+        "label": "preprocess",
+        "kind": 2,
+        "importPath": "src.preprocessing",
+        "description": "src.preprocessing",
+        "peekOfCode": "def preprocess(df):\n    df['date'] = pd.to_datetime(df['date'])\n    return df",
+        "detail": "src.preprocessing",
+        "documentation": {}
+    },
+    {
+        "label": "load_csv",
+        "kind": 2,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "def load_csv(file):\n    encodings = ['utf-8', 'latin1', 'ISO-8859-1', 'cp1252']\n    for enc in encodings:\n        try:\n            return pd.read_csv(file, encoding=enc)\n        except:\n            continue\n    return None\nfile = st.sidebar.file_uploader(\"Upload CSV\", type=[\"csv\"])\ndf = load_csv(file) if file else load_csv(\"data/sales.csv\")",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "file",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "file = st.sidebar.file_uploader(\"Upload CSV\", type=[\"csv\"])\ndf = load_csv(file) if file else load_csv(\"data/sales.csv\")\nif df is None:\n    st.error(\"❌ File read error\")\n    st.stop()\n# =========================\n# 🔧 CLEANING\n# =========================\ndf.columns = df.columns.str.strip().str.lower()\nrename_map = {",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "df",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "df = load_csv(file) if file else load_csv(\"data/sales.csv\")\nif df is None:\n    st.error(\"❌ File read error\")\n    st.stop()\n# =========================\n# 🔧 CLEANING\n# =========================\ndf.columns = df.columns.str.strip().str.lower()\nrename_map = {\n    'order date': 'date',",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "df.columns",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "df.columns = df.columns.str.strip().str.lower()\nrename_map = {\n    'order date': 'date',\n    'sales': 'revenue',\n    'category': 'product'\n}\ndf.rename(columns=rename_map, inplace=True)\n# =========================\n# 📅 DATE FIX (IMPORTANT)\n# =========================",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "rename_map",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "rename_map = {\n    'order date': 'date',\n    'sales': 'revenue',\n    'category': 'product'\n}\ndf.rename(columns=rename_map, inplace=True)\n# =========================\n# 📅 DATE FIX (IMPORTANT)\n# =========================\nif 'date' in df.columns:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "filtered_df",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "filtered_df = df.copy()\n# Date filter\nif 'date' in df.columns:\n    min_date = df['date'].min()\n    max_date = df['date'].max()\n    date_range = st.sidebar.date_input(\n        \"Date Range\",\n        [min_date.date(), max_date.date()]\n    )\n    if len(date_range) == 2:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "df",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "df = filtered_df\n# =========================\n# 📊 TABS\n# =========================\ntab1, tab2, tab3 = st.tabs([\"📊 Dashboard\", \"🤖 Insights\", \"💬 Chatbot\"])\n# =========================\n# 📊 DASHBOARD\n# =========================\nwith tab1:\n    st.subheader(\"📊 Key Metrics\")",
+        "detail": "app",
+        "documentation": {}
+    }
+]
